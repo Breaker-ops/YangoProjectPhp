@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoadMate — Tableau de bord</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1A6BFF;
+      --primary-light: #E8F0FF;
+      --primary-dark: #0D4BCC;
+      --accent: #00C896;
+      --accent-light: #E0FBF3;
+      --warning: #FF9500;
+      --danger: #FF3B30;
+      --dark: #0D1B2A;
+      --text: #2C3E50;
+      --muted: #8A9BB0;
+      --surface: #F7F9FC;
+      --white: #FFFFFF;
+      --border: #E5EAF0;
+      --shadow-sm: 0 2px 8px rgba(26, 107, 255, 0.07);
+      --shadow-md: 0 8px 32px rgba(26, 107, 255, 0.11);
+      --shadow-lg: 0 20px 60px rgba(26, 107, 255, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --sidebar-w: 260px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 0;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      padding: 0 1.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 1rem;
+    }
+
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: white;
+    }
+
+    .brand-name span {
+      color: #00C896;
+    }
+
+    .brand-tag {
+      font-size: .7rem;
+      color: rgba(255, 255, 255, .4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Role toggle */
+    .role-toggle {
+      margin: 0 1.2rem 1.2rem;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, .5);
+      border-radius: 7px;
+      padding: .5rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .75rem;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Nav items */
+    .nav-section-title {
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, .3);
+      padding: .8rem 1.5rem .3rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .7rem 1.5rem;
+      color: rgba(255, 255, 255, .55);
+      text-decoration: none;
+      font-size: .87rem;
+      font-weight: 500;
+      border-radius: 0;
+      cursor: pointer;
+      transition: all .2s;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item:hover {
+      color: white;
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .nav-item.active {
+      color: white;
+      background: rgba(26, 107, 255, .2);
+      border-left-color: var(--primary);
+    }
+
+    .nav-item .nav-icon {
+      font-size: 1.1rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--primary);
+      color: white;
+      font-size: .65rem;
+      font-weight: 700;
+      padding: .15rem .45rem;
+      border-radius: 20px;
+    }
+
+    .sidebar-user {
+      margin-top: auto;
+      padding: 1.2rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .user-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+
+    .user-name {
+      font-size: .85rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .user-role {
+      font-size: .72rem;
+      color: rgba(255, 255, 255, .4);
+    }
+
+    /* ── MAIN ── */
+    .main-content {
+      margin-left: var(--sidebar-w);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+
+    .page-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .page-sub {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-top: .15rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: .75rem;
+      align-items: center;
+    }
+
+    .btn-outline-custom {
+      padding: .55rem 1.1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: white;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .82rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    .btn-outline-custom:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .btn-primary-sm {
+      padding: .55rem 1.2rem;
+      background: var(--primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .82rem;
+      color: white;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      box-shadow: 0 4px 12px rgba(26, 107, 255, .25);
+    }
+
+    .btn-primary-sm:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Cards */
+    .card-custom {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+
+    /* Stat cards */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-box {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-box::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 4px;
+      height: 100%;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .stat-box.blue::after {
+      background: var(--primary);
+    }
+
+    .stat-box.green::after {
+      background: var(--accent);
+    }
+
+    .stat-box.orange::after {
+      background: var(--warning);
+    }
+
+    .stat-box.dark::after {
+      background: var(--dark);
+    }
+
+    .stat-label {
+      font-size: .78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: .5rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1;
+    }
+
+    .stat-change {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      font-size: .75rem;
+      font-weight: 600;
+      margin-top: .5rem;
+      padding: .2rem .5rem;
+      border-radius: 20px;
+    }
+
+    .stat-change.up {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .stat-change.down {
+      background: #FFE5E5;
+      color: var(--danger);
+    }
+
+    /* Map area */
+    .map-area {
+      background: linear-gradient(135deg, #E8F0FF 0%, #F0FBF7 100%);
+      border-radius: var(--radius);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .map-area::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231A6BFF' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .map-pin {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: bounce .8s infinite alternate;
+    }
+
+    .map-pin.p1 {
+      top: 30%;
+      left: 25%;
+    }
+
+    .map-pin.p2 {
+      bottom: 25%;
+      right: 30%;
+    }
+
+    @keyframes bounce {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-6px);
+      }
+    }
+
+    .map-route {
+      position: absolute;
+      top: 38%;
+      left: 28%;
+      width: 44%;
+      height: 2px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      border-radius: 2px;
+    }
+
+    /* Trip card */
+    .trip-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      margin-bottom: .75rem;
+      background: white;
+      transition: all .2s;
+      cursor: pointer;
+    }
+
+    .trip-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+      transform: translateX(3px);
+    }
+
+    .trip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: .6rem;
+    }
+
+    .trip-route {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .92rem;
+      color: var(--dark);
+    }
+
+    .trip-date {
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .trip-meta {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .trip-badge {
+      padding: .22rem .65rem;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-weight: 600;
+    }
+
+    .badge-confirmed {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .badge-pending {
+      background: #FFF3E0;
+      color: var(--warning);
+    }
+
+    .badge-cancelled {
+      background: #FFE5E5;
+      color: var(--danger);
+    }
+
+    .trip-info {
+      display: flex;
+      gap: 1.2rem;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .trip-info span {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
+
+    /* Passenger requests */
+    .req-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .9rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: .6rem;
+      background: white;
+      transition: box-shadow .2s;
+    }
+
+    .req-card:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .req-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: .85rem;
+      flex-shrink: 0;
+    }
+
+    .req-name {
+      font-weight: 600;
+      font-size: .87rem;
+      color: var(--dark);
+    }
+
+    .req-detail {
+      font-size: .75rem;
+      color: var(--muted);
+      margin-top: .1rem;
+    }
+
+    .req-actions {
+      margin-left: auto;
+      display: flex;
+      gap: .5rem;
+    }
+
+    .btn-accept {
+      padding: .3rem .8rem;
+      border: none;
+      border-radius: 7px;
+      background: var(--accent);
+      color: white;
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .btn-accept:hover {
+      background: #00a87d;
+    }
+
+    .btn-decline {
+      padding: .3rem .8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      background: white;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .btn-decline:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Quick search (passenger) */
+    .search-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto auto;
+      gap: .75rem;
+      align-items: end;
+    }
+
+    .search-field label {
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--muted);
+      display: block;
+      margin-bottom: .35rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: .65rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .87rem;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: white;
+    }
+
+    /* Results */
+    .result-card {
+      background: white;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      padding: 1.1rem 1.3rem;
+      margin-bottom: .75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      transition: all .2s;
+      cursor: pointer;
+    }
+
+    .result-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .driver-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .result-route {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--dark);
+    }
+
+    .result-meta {
+      font-size: .75rem;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+
+    .result-price {
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .price-val {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .price-sub {
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    .stars {
+      color: #FFB800;
+      font-size: .75rem;
+    }
+
+    /* Rating modal overlay */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .4);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: var(--shadow-lg);
+      animation: popIn .3s ease;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: .3rem;
+    }
+
+    .modal-sub {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .star-rating {
+      font-size: 2rem;
+      cursor: pointer;
+      display: flex;
+      gap: .3rem;
+      margin-bottom: 1rem;
+    }
+
+    .star-rating span {
+      transition: transform .15s;
+    }
+
+    .star-rating span:hover {
+      transform: scale(1.2);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Notification dot */
+    .notif-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--danger);
+      position: absolute;
+      top: 4px;
+      right: 4px;
+    }
+
+    @media (max-width: 1024px) {
+      .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .search-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-name">Road<span>Mate</span></div>
+      <div class="brand-tag">Tableau de bord</div>
+    </div>
+
+    <!-- Role Toggle -->
+    <div class="role-toggle">
+      <button class="role-btn active" id="btnDriver" onclick="setRole('driver')">🚗 Conducteur</button>
+      <button class="role-btn" id="btnPassenger" onclick="setRole('passenger')">🧳 Passager</button>
+    </div>
+
+    <!-- Conducteur Nav -->
+    <div id="driverNav">
+      <div class="nav-section-title">Principal</div>
+      <div class="nav-item active" onclick="switchView('overview')"><span class="nav-icon"><i
+            class="bi bi-house"></i></span> Accueil</div>
+      <div class="nav-item" onclick="switchView('mytrips')"><span class="nav-icon"><i class="bi bi-map"></i></span> Mes
+        trajets <span class="nav-badge">3</span></div>
+      <div class="nav-item" onclick="switchView('requests')"><span class="nav-icon"><i class="bi bi-people"></i></span>
+        Demandes <span class="nav-badge">2</span></div>
+      <div class="nav-section-title">Gestion</div>
+      <div class="nav-item"><span class="nav-icon"><i class="bi bi-wallet2"></i></span> Revenus</div>
+      <div class="nav-item"><span class="nav-icon"><i class="bi bi-car-front"></i></span> Mon véhicule</div>
+      <div class="nav-item"><span class="nav-icon"><i class="bi bi-star"></i></span> Avis reçus</div>
+    </div>
+
+    <!-- Passager Nav -->
+    <div id="passengerNav" style="display:none">
+      <div class="nav-section-title">Principal</div>
+      <div class="nav-item active" onclick="switchView('psearch')"><span class="nav-icon"><i
+            class="bi bi-search"></i></span> Chercher un trajet</div>
+      <div class="nav-item" onclick="switchView('mybookings')"><span class="nav-icon"><i
+            class="bi bi-ticket-perforated"></i></span> Mes réservations <span class="nav-badge">1</span></div>
+      <div class="nav-section-title">Compte</div>
+      <div class="nav-item"><span class="nav-icon"><i class="bi bi-chat-dots"></i></span> Messages <span
+          class="nav-badge">4</span></div>
+      <div class="nav-item"><span class="nav-icon"><i class="bi bi-shield-check"></i></span> Sécurité</div>
+    </div>
+
+    <div class="nav-item" style="margin-top:.5rem"><span class="nav-icon"><i class="bi bi-gear"></i></span> Paramètres
+    </div>
+    <div class="nav-item"><span class="nav-icon"><i class="bi bi-bell" style="position:relative"></i></span>
+      Notifications <span class="nav-badge">5</span></div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar">JD</div>
+      <div>
+        <div class="user-name">Jean Dupont</div>
+        <div class="user-role" id="userRoleLabel">Conducteur vérifié ✓</div>
+      </div>
+      <a href="index.html" style="margin-left:auto;color:rgba(255,255,255,.4);font-size:.9rem;"><i
+          class="bi bi-box-arrow-left"></i></a>
+    </div>
+  </div>
+
+  <!-- ── MAIN ── -->
+  <div class="main-content">
+
+    <!-- ====== CONDUCTEUR VIEWS ====== -->
+
+    <!-- Overview -->
+    <div class="view active" id="view-overview">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Bonjour, Jean 👋</div>
+          <div class="page-sub">Voici un résumé de votre activité aujourd'hui</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-outline-custom"><i class="bi bi-bell"></i></button>
+          <button class="btn-primary-sm" onclick="showModal()"><i class="bi bi-plus-lg"></i> Nouveau trajet</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-grid">
+        <div class="stat-box blue">
+          <div class="stat-label">Trajets effectués</div>
+          <div class="stat-value">47</div>
+          <div class="stat-change up"><i class="bi bi-arrow-up"></i> +12% ce mois</div>
+        </div>
+        <div class="stat-box green">
+          <div class="stat-label">Revenus total</div>
+          <div class="stat-value">82k</div>
+          <div class="stat-change up"><i class="bi bi-arrow-up"></i> +8% ce mois</div>
+        </div>
+        <div class="stat-box orange">
+          <div class="stat-label">Note moyenne</div>
+          <div class="stat-value">4.8</div>
+          <div class="stat-change up"><i class="bi bi-star-fill"></i> Excellent</div>
+        </div>
+        <div class="stat-box dark">
+          <div class="stat-label">Passagers total</div>
+          <div class="stat-value">134</div>
+          <div class="stat-change up"><i class="bi bi-arrow-up"></i> +5 ce mois</div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <!-- Map + prochain trajet -->
+        <div class="col-lg-8">
+          <div class="card-custom">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 style="font-size:.95rem;font-weight:700;color:var(--dark);">🗺️ Prochain trajet</h5>
+              <span class="trip-badge badge-confirmed">Confirmé</span>
+            </div>
+            <div class="map-area">
+              <div class="map-pin p1">📍</div>
+              <div class="map-route"></div>
+              <div class="map-pin p2">🏁</div>
+            </div>
+            <div class="row g-3 mt-2">
+              <div class="col-4 text-center">
+                <div style="font-size:.7rem;color:var(--muted);margin-bottom:.2rem;">DÉPART</div>
+                <div style="font-weight:700;font-size:.9rem;color:var(--dark);">Yaoundé</div>
+                <div style="font-size:.75rem;color:var(--muted);">07:30</div>
+              </div>
+              <div class="col-4 text-center">
+                <div style="font-size:.7rem;color:var(--muted);margin-bottom:.2rem;">DURÉE</div>
+                <div style="font-weight:700;font-size:.9rem;color:var(--dark);">3h 20min</div>
+                <div style="font-size:.75rem;color:var(--muted);">~245 km</div>
+              </div>
+              <div class="col-4 text-center">
+                <div style="font-size:.7rem;color:var(--muted);margin-bottom:.2rem;">ARRIVÉE</div>
+                <div style="font-weight:700;font-size:.9rem;color:var(--dark);">Douala</div>
+                <div style="font-size:.75rem;color:var(--muted);">10:50</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:.5rem;margin-top:1rem;">
+              <button class="btn-primary-sm" style="flex:1;justify-content:center;">Démarrer le trajet</button>
+              <button class="btn-outline-custom" style="flex:1;justify-content:center;">Modifier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demandes en attente -->
+        <div class="col-lg-4">
+          <div class="card-custom" style="height:100%">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 style="font-size:.95rem;font-weight:700;color:var(--dark);">Demandes en attente</h5>
+              <span class="nav-badge" style="background:var(--warning);">2</span>
+            </div>
+            <div class="req-card">
+              <div class="req-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">AM</div>
+              <div>
+                <div class="req-name">Ama Mballa</div>
+                <div class="req-detail"><i class="bi bi-geo-alt" style="color:var(--primary)"></i> Yaoundé → Douala · 1
+                  place</div>
+              </div>
+              <div class="req-actions">
+                <button class="btn-accept" onclick="this.closest('.req-card').style.opacity='0.5'">✓</button>
+                <button class="btn-decline">✕</button>
+              </div>
+            </div>
+            <div class="req-card">
+              <div class="req-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">PK</div>
+              <div>
+                <div class="req-name">Paul Kamga</div>
+                <div class="req-detail"><i class="bi bi-geo-alt" style="color:var(--primary)"></i> Yaoundé → Douala · 2
+                  places</div>
+              </div>
+              <div class="req-actions">
+                <button class="btn-accept" onclick="this.closest('.req-card').style.opacity='0.5'">✓</button>
+                <button class="btn-decline">✕</button>
+              </div>
+            </div>
+            <div style="text-align:center;padding:1rem 0 0;">
+              <a href="#" style="font-size:.8rem;color:var(--primary);text-decoration:none;font-weight:600;">Voir toutes
+                les demandes →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Trips -->
+    <div class="view" id="view-mytrips">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Mes trajets 🗺️</div>
+          <div class="page-sub">Gérez vos trajets proposés</div>
+        </div>
+        <button class="btn-primary-sm" onclick="showModal()"><i class="bi bi-plus-lg"></i> Proposer un trajet</button>
+      </div>
+      <div class="card-custom">
+        <div class="d-flex gap-2 mb-3">
+          <button class="trip-badge badge-confirmed"
+            style="border:none;cursor:pointer;padding:.35rem .8rem;">Tous</button>
+          <button class="trip-badge"
+            style="border:1.5px solid var(--border);background:white;color:var(--muted);cursor:pointer;padding:.35rem .8rem;border-radius:20px;font-size:.72rem;font-weight:600;">Confirmés</button>
+          <button class="trip-badge"
+            style="border:1.5px solid var(--border);background:white;color:var(--muted);cursor:pointer;padding:.35rem .8rem;border-radius:20px;font-size:.72rem;font-weight:600;">En
+            attente</button>
+          <button class="trip-badge"
+            style="border:1.5px solid var(--border);background:white;color:var(--muted);cursor:pointer;padding:.35rem .8rem;border-radius:20px;font-size:.72rem;font-weight:600;">Terminés</button>
+        </div>
+        <div class="trip-card">
+          <div class="trip-header">
+            <span class="trip-route">📍 Yaoundé &nbsp;→&nbsp; Douala</span>
+            <span class="trip-badge badge-confirmed">Confirmé</span>
+          </div>
+          <div class="trip-info">
+            <span><i class="bi bi-calendar3"></i> Lun 05 Mai 2026</span>
+            <span><i class="bi bi-clock"></i> 07:30</span>
+            <span><i class="bi bi-people"></i> 3/4 places</span>
+            <span><i class="bi bi-cash"></i> 5 000 FCFA/place</span>
+          </div>
+        </div>
+        <div class="trip-card">
+          <div class="trip-header">
+            <span class="trip-route">📍 Yaoundé &nbsp;→&nbsp; Bafoussam</span>
+            <span class="trip-badge badge-pending">En attente</span>
+          </div>
+          <div class="trip-info">
+            <span><i class="bi bi-calendar3"></i> Mer 07 Mai 2026</span>
+            <span><i class="bi bi-clock"></i> 06:00</span>
+            <span><i class="bi bi-people"></i> 0/3 places</span>
+            <span><i class="bi bi-cash"></i> 4 500 FCFA/place</span>
+          </div>
+        </div>
+        <div class="trip-card" style="opacity:.6">
+          <div class="trip-header">
+            <span class="trip-route">📍 Douala &nbsp;→&nbsp; Kribi</span>
+            <span class="trip-badge badge-cancelled">Annulé</span>
+          </div>
+          <div class="trip-info">
+            <span><i class="bi bi-calendar3"></i> Ven 02 Mai 2026</span>
+            <span><i class="bi bi-clock"></i> 09:00</span>
+            <span><i class="bi bi-people"></i> 2/4 places</span>
+            <span><i class="bi bi-cash"></i> 3 000 FCFA/place</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Requests -->
+    <div class="view" id="view-requests">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Demandes de réservation 📋</div>
+          <div class="page-sub">Acceptez ou refusez les demandes de passagers</div>
+        </div>
+      </div>
+      <div class="card-custom">
+        <div class="req-card">
+          <div class="req-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">AM</div>
+          <div style="flex:1">
+            <div class="req-name">Ama Mballa</div>
+            <div class="req-detail">Yaoundé → Douala · Lun 05 Mai · 1 place · <strong>5 000 FCFA</strong></div>
+            <div class="stars mt-1">★★★★★ <span style="color:var(--muted);font-size:.72rem;margin-left:.3rem;">Passagère
+                de confiance</span></div>
+          </div>
+          <div class="req-actions">
+            <button class="btn-accept" onclick="this.closest('.req-card').remove()">Accepter</button>
+            <button class="btn-decline" onclick="this.closest('.req-card').remove()">Refuser</button>
+          </div>
+        </div>
+        <div class="req-card">
+          <div class="req-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">PK</div>
+          <div style="flex:1">
+            <div class="req-name">Paul Kamga</div>
+            <div class="req-detail">Yaoundé → Douala · Lun 05 Mai · 2 places · <strong>10 000 FCFA</strong></div>
+            <div class="stars mt-1">★★★★☆ <span style="color:var(--muted);font-size:.72rem;margin-left:.3rem;">4.2 · 8
+                trajets</span></div>
+          </div>
+          <div class="req-actions">
+            <button class="btn-accept" onclick="this.closest('.req-card').remove()">Accepter</button>
+            <button class="btn-decline" onclick="this.closest('.req-card').remove()">Refuser</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== PASSAGER VIEWS ====== -->
+
+    <!-- Search -->
+    <div class="view" id="view-psearch">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Trouver un trajet 🔍</div>
+          <div class="page-sub">Recherchez un covoiturage disponible</div>
+        </div>
+      </div>
+      <div class="search-card">
+        <div class="search-row">
+          <div class="search-field">
+            <label><i class="bi bi-geo-alt text-primary"></i> Départ</label>
+            <input class="search-input" type="text" placeholder="Ville de départ..." value="Yaoundé" />
+          </div>
+          <div class="search-field">
+            <label><i class="bi bi-flag text-success"></i> Arrivée</label>
+            <input class="search-input" type="text" placeholder="Ville d'arrivée..." value="Douala" />
+          </div>
+          <div class="search-field">
+            <label><i class="bi bi-calendar3"></i> Date</label>
+            <input class="search-input" type="date" value="2026-05-05" />
+          </div>
+          <button class="btn-primary-sm" style="height:43px;white-space:nowrap;">
+            <i class="bi bi-search"></i> Rechercher
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:1rem;font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--dark);">
+        3 trajets trouvés · Yaoundé → Douala · 05 Mai
+      </div>
+
+      <div class="result-card">
+        <div class="driver-avatar">MN</div>
+        <div style="flex:1">
+          <div class="result-route">Yaoundé → Douala</div>
+          <div class="result-meta"><i class="bi bi-clock"></i> 07:30 · 3h20 · Toyota Corolla · 2 places dispo</div>
+          <div class="stars mt-1">★★★★★ <span style="color:var(--muted);font-size:.72rem;">Marc N. · 47 trajets</span>
+          </div>
+        </div>
+        <div class="result-price">
+          <div class="price-val">5 000 F</div>
+          <div class="price-sub">par place</div>
+          <button class="btn-primary-sm mt-2" style="font-size:.75rem;padding:.35rem .8rem;"
+            onclick="showModal('book')">Réserver</button>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="driver-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">SA</div>
+        <div style="flex:1">
+          <div class="result-route">Yaoundé → Douala</div>
+          <div class="result-meta"><i class="bi bi-clock"></i> 09:00 · 3h30 · Honda Accord · 3 places dispo</div>
+          <div class="stars mt-1">★★★★☆ <span style="color:var(--muted);font-size:.72rem;">Sophie A. · 23 trajets</span>
+          </div>
+        </div>
+        <div class="result-price">
+          <div class="price-val">4 500 F</div>
+          <div class="price-sub">par place</div>
+          <button class="btn-primary-sm mt-2" style="font-size:.75rem;padding:.35rem .8rem;"
+            onclick="showModal('book')">Réserver</button>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="driver-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">BT</div>
+        <div style="flex:1">
+          <div class="result-route">Yaoundé → Douala</div>
+          <div class="result-meta"><i class="bi bi-clock"></i> 14:00 · 3h15 · Peugeot 308 · 1 place dispo</div>
+          <div class="stars mt-1">★★★★★ <span style="color:var(--muted);font-size:.72rem;">Bruno T. · 89 trajets</span>
+          </div>
+        </div>
+        <div class="result-price">
+          <div class="price-val">5 500 F</div>
+          <div class="price-sub">par place</div>
+          <button class="btn-primary-sm mt-2" style="font-size:.75rem;padding:.35rem .8rem;"
+            onclick="showModal('book')">Réserver</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Bookings -->
+    <div class="view" id="view-mybookings">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Mes réservations 🎫</div>
+          <div class="page-sub">Suivez vos voyages</div>
+        </div>
+      </div>
+      <div class="card-custom">
+        <div class="trip-card" style="border-color:var(--accent)">
+          <div class="trip-header">
+            <span class="trip-route">📍 Yaoundé &nbsp;→&nbsp; Douala</span>
+            <span class="trip-badge badge-confirmed">Confirmé</span>
+          </div>
+          <div class="trip-info">
+            <span><i class="bi bi-calendar3"></i> Lun 05 Mai 2026, 07:30</span>
+            <span><i class="bi bi-person"></i> Conducteur: Marc N.</span>
+            <span><i class="bi bi-cash"></i> 5 000 FCFA</span>
+          </div>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn-outline-custom" style="font-size:.78rem;"><i class="bi bi-chat-dots"></i>
+              Contacter</button>
+            <button class="btn-outline-custom" style="font-size:.78rem;" onclick="showModal('rate')"><i
+                class="bi bi-star"></i> Noter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODAL NOUVEAU TRAJET ── -->
+  <div class="overlay" id="overlay" onclick="hideModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Nav vers autres pages -->
+  <div style="position:fixed;bottom:1.5rem;right:1.5rem;display:flex;gap:.75rem;z-index:200;">
+    <a href="index.html"
+      style="background:white;color:var(--primary);padding:.55rem 1.1rem;border-radius:50px;text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:.4rem;border:1.5px solid var(--border);">
+      <i class="bi bi-house"></i> Accueil
+    </a>
+    <a href="admin.html"
+      style="background:var(--dark);color:white;padding:.55rem 1.1rem;border-radius:50px;text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:.4rem;">
+      <i class="bi bi-shield-lock"></i> Admin
+    </a>
+  </div>
+
+  <script>
+    let currentRole = 'driver';
+
+    function setRole(role) {
+      currentRole = role;
+      document.getElementById('btnDriver').classList.toggle('active', role === 'driver');
+      document.getElementById('btnPassenger').classList.toggle('active', role === 'passenger');
+      document.getElementById('driverNav').style.display = role === 'driver' ? 'block' : 'none';
+      document.getElementById('passengerNav').style.display = role === 'passenger' ? 'block' : 'none';
+      document.getElementById('userRoleLabel').textContent = role === 'driver' ? 'Conducteur vérifié ✓' : 'Passager vérifié ✓';
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(role === 'driver' ? 'view-overview' : 'view-psearch').classList.add('active');
+    }
+
+    function switchView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('view-' + id).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    function showModal(type = 'new') {
+      const mc = document.getElementById('modalContent');
+      if (type === 'rate') {
+        mc.innerHTML = `
+        <div class="modal-title">⭐ Évaluer le trajet</div>
+        <div class="modal-sub">Comment s'est passé votre voyage avec Marc N. ?</div>
+        <div class="star-rating" id="stars">
+          <span onclick="rate(1)">☆</span><span onclick="rate(2)">☆</span>
+          <span onclick="rate(3)">☆</span><span onclick="rate(4)">☆</span><span onclick="rate(5)">☆</span>
+        </div>
+        <textarea class="search-input" rows="3" placeholder="Laissez un commentaire..." style="margin-bottom:1rem;resize:none;"></textarea>
+        <button class="btn-primary-sm" style="width:100%;justify-content:center;" onclick="hideModal()">Envoyer l'avis</button>`;
+      } else if (type === 'book') {
+        mc.innerHTML = `
+        <div class="modal-title">🎫 Confirmer la réservation</div>
+        <div class="modal-sub">Yaoundé → Douala · 1 place · 5 000 FCFA</div>
+        <div style="background:var(--surface);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem;">
+          <div style="font-size:.82rem;color:var(--muted);margin-bottom:.5rem;">Récapitulatif</div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:.3rem;font-size:.87rem;"><span>Trajet</span><span style="font-weight:600;">Yaoundé → Douala</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:.3rem;font-size:.87rem;"><span>Date</span><span style="font-weight:600;">Lun 05 Mai · 07:30</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:.3rem;font-size:.87rem;"><span>Places</span><span style="font-weight:600;">1</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:700;color:var(--primary);border-top:1px solid var(--border);margin-top:.5rem;padding-top:.5rem;"><span>Total</span><span>5 000 FCFA</span></div>
+        </div>
+        <button class="btn-primary-sm" style="width:100%;justify-content:center;" onclick="hideModal()"><i class="bi bi-check-circle"></i> Confirmer et payer</button>`;
+      } else {
+        mc.innerHTML = `
+        <div class="modal-title">🚗 Proposer un nouveau trajet</div>
+        <div class="modal-sub">Remplissez les informations de votre trajet</div>
+        <div class="form-group"><label class="form-label">Ville de départ</label><input class="search-input" placeholder="Ex: Yaoundé"/></div>
+        <div class="form-group" style="margin-top:.8rem"><label class="form-label">Ville d'arrivée</label><input class="search-input" placeholder="Ex: Douala"/></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.8rem;">
+          <div><label class="form-label">Date</label><input type="date" class="search-input" value="2026-05-05"/></div>
+          <div><label class="form-label">Heure départ</label><input type="time" class="search-input" value="07:30"/></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.8rem;">
+          <div><label class="form-label">Places disponibles</label><input type="number" class="search-input" value="3" min="1" max="6"/></div>
+          <div><label class="form-label">Prix/place (FCFA)</label><input type="number" class="search-input" value="5000"/></div>
+        </div>
+        <button class="btn-primary-sm" style="width:100%;justify-content:center;margin-top:1.2rem;" onclick="hideModal()"><i class="bi bi-check-lg"></i> Publier le trajet</button>`;
+      }
+      document.getElementById('overlay').classList.add('show');
+    }
+
+    function hideModal() { document.getElementById('overlay').classList.remove('show'); }
+
+    function rate(n) {
+      const s = document.querySelectorAll('#stars span');
+      s.forEach((el, i) => el.textContent = i < n ? '★' : '☆');
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
