@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RoadMate — Covoiturage simple, rapide et économique</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- Fallback for Clash Display / Cabinet Grotesk -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="static/css/css_home.css">
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar-custom" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">Road<span>Mate</span></a>
+      <ul class="nav-links">
+        <li><a href="#how">Comment ça marche</a></li>
+        <li><a href="#features">Fonctionnalités</a></li>
+        <li><a href="#temoignages">Témoignages</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="pages/index.html" class="btn-ghost">Se connecter</a>
+        <a href="pages/index.html" class="btn-cta">Commencer gratuitement</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-content">
+      <!-- Left -->
+      <div>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Plateforme de covoiturage #1 au Cameroun
+        </div>
+        <h1 class="hero-title">
+          Voyagez <span class="accent">ensemble,</span><br/>
+          économisez <span class="underline-anim">vraiment.</span>
+        </h1>
+        <p class="hero-sub">
+          RoadMate connecte conducteurs et passagers pour des trajets partagés simples, sûrs et économiques. Fini les bus bondés, fini les frais excessifs.
+        </p>
+        <div class="hero-actions">
+          <a href="static/index.html" class="btn-hero-primary">
+            <i class="bi bi-rocket-takeoff-fill"></i>
+            Rejoindre gratuitement
+          </a>
+          <a href="static/dashboard.html" class="btn-hero-secondary">
+            <i class="bi bi-play-circle"></i>
+            Voir la démo
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars">
+            <div class="av" style="background:linear-gradient(135deg,#667eea,#764ba2)">AM</div>
+            <div class="av" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">PK</div>
+            <div class="av" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">BT</div>
+            <div class="av" style="background:linear-gradient(135deg,#f093fb,#f5576c)">MN</div>
+          </div>
+          <div class="trust-text">
+            <strong>+12 000 utilisateurs</strong> font confiance à RoadMate<br/>
+            ⭐ 4.9/5 de satisfaction
+          </div>
+        </div>
+      </div>
+
+      <!-- Right — Mockup -->
+      <div class="hero-visual" style="position:relative">
+        <div class="float-badge fb-1">
+          <div class="fb-icon">🚗</div>
+          <div><div class="fb-text">Trajet confirmé</div><div class="fb-val">Yaoundé → Douala</div></div>
+        </div>
+        <div class="float-badge fb-2">
+          <div class="fb-icon">💰</div>
+          <div><div class="fb-text">Économie réalisée</div><div class="fb-val">-65% vs taxi</div></div>
+        </div>
+
+        <div class="mockup-phone">
+          <div class="mockup-header">
+            <div class="mockup-brand">Road<span>Mate</span></div>
+            <div class="mockup-avatar">JD</div>
+          </div>
+
+          <!-- Search widget -->
+          <div class="search-widget">
+            <div class="sw-row">
+              <div class="sw-dot blue"></div>
+              <div class="sw-line">📍 Yaoundé, Centre</div>
+            </div>
+            <div style="display:flex;align-items:center;padding:0 5px"><div class="sw-connector"></div></div>
+            <div class="sw-row" style="margin-top:.5rem">
+              <div class="sw-dot green"></div>
+              <div class="sw-line">🏁 Douala, Littoral</div>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="trip-results">
+            <div style="font-size:.7rem;color:rgba(255,255,255,.4);margin-bottom:.3rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">3 trajets trouvés · Lundi 05 Mai</div>
+            <div class="trip-result-card highlighted">
+              <div class="trc-avatar" style="background:linear-gradient(135deg,#1A6BFF,#00C896)">MN</div>
+              <div class="trc-info">
+                <div class="trc-name">Marc Nkoulou</div>
+                <div class="trc-meta">07:30 · Toyota Corolla · ⭐ 4.9 · 2 places</div>
+              </div>
+              <div class="trc-price">5 000 F</div>
+            </div>
+            <div class="trip-result-card">
+              <div class="trc-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">SA</div>
+              <div class="trc-info">
+                <div class="trc-name">Sophie Atangana</div>
+                <div class="trc-meta">09:00 · Honda Accord · ⭐ 4.7 · 3 places</div>
+              </div>
+              <div class="trc-price">4 500 F</div>
+            </div>
+            <div class="trip-result-card">
+              <div class="trc-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">BT</div>
+              <div class="trc-info">
+                <div class="trc-name">Bruno Tchoua</div>
+                <div class="trc-meta">14:00 · Peugeot 308 · ⭐ 5.0 · 1 place</div>
+              </div>
+              <div class="trc-price">5 500 F</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS BAND ── -->
+  <div class="stats-band">
+    <div class="container-custom">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num" data-target="12000">0</div>
+          <div class="stat-label">Utilisateurs inscrits</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="3481">0</div>
+          <div class="stat-label">Trajets par mois</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="98">0</div>
+          <div class="stat-label">% de satisfaction</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="65">0</div>
+          <div class="stat-label">% d'économie moyenne</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how-section" id="how">
+    <div class="container-custom">
+      <div class="reveal" style="text-align:center">
+        <div class="section-label" style="margin:0 auto 1rem"><i class="bi bi-map"></i> Processus simple</div>
+        <h2 class="section-title" style="margin:0 auto .8rem">Comment ça marche ?</h2>
+        <p class="section-sub" style="margin:0 auto">En 3 étapes simples, trouvez ou proposez un trajet et voyagez l'esprit tranquille.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card" style="transition-delay:.1s">
+          <div class="step-num">1</div>
+          <div class="step-title">Créez votre compte</div>
+          <p class="step-text">Inscrivez-vous en tant que conducteur ou passager. Vérification rapide, profil sécurisé.</p>
+        </div>
+        <div class="step-card" style="transition-delay:.25s">
+          <div class="step-num green">2</div>
+          <div class="step-title">Trouvez ou proposez</div>
+          <p class="step-text">Cherchez un trajet disponible ou publiez le vôtre avec vos horaires et votre prix.</p>
+        </div>
+        <div class="step-card" style="transition-delay:.4s">
+          <div class="step-num">3</div>
+          <div class="step-title">Voyagez ensemble</div>
+          <p class="step-text">Confirmez la réservation, contactez votre partenaire et partez en toute sérénité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ── -->
+  <section id="features">
+    <div class="container-custom">
+      <div class="reveal">
+        <div class="section-label"><i class="bi bi-stars"></i> Fonctionnalités</div>
+        <h2 class="section-title">Tout ce dont vous avez besoin</h2>
+        <p class="section-sub">RoadMate réunit tous les outils pour rendre le covoiturage simple, sûr et agréable.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat-card" style="transition-delay:.05s">
+          <div class="feat-icon blue">🔍</div>
+          <div class="feat-title">Recherche intelligente</div>
+          <p class="feat-text">Trouvez instantanément des trajets disponibles avec filtres avancés : horaire, prix, note du conducteur.</p>
+        </div>
+        <div class="feat-card" style="transition-delay:.1s">
+          <div class="feat-icon green">✅</div>
+          <div class="feat-title">Réservation en 1 clic</div>
+          <p class="feat-text">Réservez votre place en quelques secondes. Le conducteur est notifié immédiatement.</p>
+        </div>
+        <div class="feat-card" style="transition-delay:.15s">
+          <div class="feat-icon orange">💬</div>
+          <div class="feat-title">Messagerie intégrée</div>
+          <p class="feat-text">Communiquez directement avec votre conducteur ou passager via le chat sécurisé de la plateforme.</p>
+        </div>
+        <div class="feat-card" style="transition-delay:.2s">
+          <div class="feat-icon blue">🛡️</div>
+          <div class="feat-title">Profils vérifiés</div>
+          <p class="feat-text">Chaque utilisateur est vérifié. Consultez les avis et notes avant de confirmer votre trajet.</p>
+        </div>
+        <div class="feat-card" style="transition-delay:.25s">
+          <div class="feat-icon green">💳</div>
+          <div class="feat-title">Paiement sécurisé</div>
+          <p class="feat-text">Payez via Mobile Money, Orange Money ou carte bancaire. Transactions 100% sécurisées.</p>
+        </div>
+        <div class="feat-card" style="transition-delay:.3s">
+          <div class="feat-icon orange">⭐</div>
+          <div class="feat-title">Système de notation</div>
+          <p class="feat-text">Notez chaque trajet pour maintenir une communauté de confiance et de qualité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DUAL AUDIENCE ── -->
+  <section class="audience-section">
+    <div class="orb orb-1" style="opacity:.15"></div>
+    <div class="container-custom">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem">
+        <div class="section-label" style="margin:0 auto 1rem;background:rgba(26,107,255,.2);color:#7EB3FF"><i class="bi bi-people"></i> Pour tout le monde</div>
+        <h2 class="section-title" style="color:white;margin:0 auto">Conducteur ou passager,<br/>RoadMate est fait pour vous</h2>
+      </div>
+      <div class="audience-grid">
+        <div class="audience-card driver reveal">
+          <div class="audience-emoji">🚗</div>
+          <h3 class="audience-title">Vous êtes conducteur ?</h3>
+          <p class="audience-text">Amortissez les frais de votre voiture en partageant vos trajets quotidiens ou longue distance.</p>
+          <ul class="audience-perks">
+            <li>Publiez un trajet en moins de 2 minutes</li>
+            <li>Choisissez vos passagers librement</li>
+            <li>Recevez vos paiements instantanément</li>
+            <li>Gérez tout depuis votre tableau de bord</li>
+          </ul>
+          <a href="pages/index.html" class="btn-audience"><i class="bi bi-plus-circle"></i> Proposer un trajet</a>
+        </div>
+        <div class="audience-card passenger reveal" style="transition-delay:.15s">
+          <div class="audience-emoji">🧳</div>
+          <h3 class="audience-title">Vous êtes passager ?</h3>
+          <p class="audience-text">Voyagez confortablement à petit prix. Trouvez un trajet en quelques clics et oubliez le stress.</p>
+          <ul class="audience-perks">
+            <li>Économisez jusqu'à 65% vs les taxis</li>
+            <li>Voyagez avec des conducteurs notés</li>
+            <li>Paiement simple et sécurisé</li>
+            <li>Annulation flexible si nécessaire</li>
+          </ul>
+          <a href="pages/index.html" class="btn-audience"><i class="bi bi-search"></i> Chercher un trajet</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="testimonials-section" id="temoignages">
+    <div class="container-custom">
+      <div class="reveal" style="text-align:center">
+        <div class="section-label" style="margin:0 auto 1rem"><i class="bi bi-chat-quote"></i> Témoignages</div>
+        <h2 class="section-title" style="margin:0 auto .8rem">Ce qu'ils disent de nous</h2>
+        <p class="section-sub" style="margin:0 auto">Des milliers d'utilisateurs font confiance à RoadMate chaque jour.</p>
+      </div>
+
+      <div class="testi-grid">
+        <div class="testi-card" style="transition-delay:.05s">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">RoadMate a complètement changé ma façon de voyager entre Yaoundé et Douala. Je fais l'aller-retour chaque semaine pour le travail, et j'économise énormément !</p>
+          <div class="testi-author">
+            <div class="testi-av" style="background:linear-gradient(135deg,#667eea,#764ba2)">AM</div>
+            <div>
+              <div class="testi-name">Ama Mballa</div>
+              <div class="testi-role">Passagère · Yaoundé</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card" style="transition-delay:.15s">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">En tant que conducteur, j'amortis complètement mon carburant grâce aux passagers. L'application est super intuitive et les paiements arrivent rapidement.</p>
+          <div class="testi-author">
+            <div class="testi-av" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">BT</div>
+            <div>
+              <div class="testi-name">Bruno Tchoua</div>
+              <div class="testi-role">Conducteur · Douala</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card" style="transition-delay:.25s">
+          <div class="testi-stars">★★★★☆</div>
+          <p class="testi-text">Interface claire, conducteurs sympas, prix imbattables. Je ne prends plus les bus inter-urbains depuis que j'utilise RoadMate. Franchement recommandé !</p>
+          <div class="testi-author">
+            <div class="testi-av" style="background:linear-gradient(135deg,#f093fb,#f5576c)">MF</div>
+            <div>
+              <div class="testi-name">Marie Foko</div>
+              <div class="testi-role">Passagère · Bafoussam</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <div class="orb orb-1"></div>
+    <div class="container-custom">
+      <div class="cta-inner reveal">
+        <h2 class="cta-title">Prêt à voyager <span class="accent">autrement</span> ?</h2>
+        <p class="cta-sub">Rejoignez plus de 12 000 Camerounais qui ont déjà adopté le covoiturage intelligent. Inscription gratuite, zéro engagement.</p>
+        <div class="cta-btns">
+          <a href="pages/index.html" class="btn-hero-primary"><i class="bi bi-person-plus-fill"></i> Créer un compte gratuit</a>
+          <a href="pages/dashboard.html" class="btn-hero-secondary"><i class="bi bi-eye"></i> Explorer la démo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer id="contact"> 
+    <div class="container-custom">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Road<span>Mate</span></div>
+          <p class="footer-desc">La plateforme de covoiturage qui connecte conducteurs et passagers à travers le Cameroun, pour des voyages économiques et conviviaux.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Application</div>
+          <ul class="footer-links">
+            <li><a href="pages/index.html">Se connecter</a></li>
+            <li><a href="pages/index.html">S'inscrire</a></li>
+            <li><a href="pages/dashboard.html">Tableau de bord</a></li>
+            <li><a href="#how">Comment ça marche</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Légal</div>
+          <ul class="footer-links">
+            <li><a href="#">Conditions d'utilisation</a></li>
+            <li><a href="#">Politique de confidentialité</a></li>
+            <li><a href="#">Cookies</a></li>
+            <li><a href="#">Mentions légales</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links">
+            <li><a href="mailto:contact@roadmate.cm">contact@roadmate.cm</a></li>
+            <li><a href="#">+237 6XX XXX XXX</a></li>
+            <li><a href="#">Aide & Support</a></li>
+            <li><a href="pages/admin.html">Espace Admin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 RoadMate. Tous droits réservés.</span>
+        <span>Fait avec ❤️ au Cameroun 🇨🇲</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="static/js/js_home.js"></script>
+</body>
+</html>
